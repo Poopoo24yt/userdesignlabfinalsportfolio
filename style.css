@@ -741,7 +741,7 @@ footer {
   padding: 26px 16px 40px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1150px) {
   .stage {
     position: relative;
     width: 100%;
@@ -945,7 +945,7 @@ footer {
   }
 }
 
-@media (min-width: 901px) {
+@media (min-width: 1151px) {
   .stage:has(#work:not([hidden])) {
     max-width: 1600px;
     grid-template-columns: 300px minmax(0, 1fr) 240px;
@@ -963,7 +963,7 @@ footer {
   .projects-layout { grid-template-columns: 1fr; }
 }
 
-@media (min-width: 901px) {   /* change 901px to 1151px */
+@media (min-width: 1151px) {
   .stage:has(#work:not([hidden])) {
     max-width: 1600px;
     grid-template-columns: 300px minmax(0, 1fr) 240px;
