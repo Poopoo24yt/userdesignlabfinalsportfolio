@@ -1,32 +1,3 @@
-// ---------- navigation ----------
-
-document.querySelectorAll("[data-nav-tab]").forEach(function (link) {
-  link.addEventListener("click", function (event) {
-    event.preventDefault();
-
-    const tab = link.dataset.navTab;
-
-    if (tab === "about") {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-    }
-
-    if (tab === "work") {
-      const work = document.getElementById("work");
-
-      if (work) {
-        work.hidden = false;
-        work.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-        });
-      }
-    }
-  });
-});
-
 // ---------- background animation ----------
 
 (function () {
@@ -113,8 +84,14 @@ window.addEventListener("scroll", scrollFunction, {
 function topFunction() {
   window.scrollTo({
     top: 0,
-    behavior: "smooth",
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
   });
+}
+
+if (myButton) {
+  myButton.addEventListener("click", topFunction);
 }
 
 // ---------- project popup ----------
