@@ -1,47 +1,45 @@
-// ---------- for tabs ----------
-function showTab(name) {
-  document.querySelectorAll(".tabs button").forEach(function (x) {
-    x.setAttribute("aria-selected", x.dataset.t === name);
-  });
-  document.getElementById("about").hidden = name !== "about";
-  document.getElementById("work").hidden = name !== "work";
-  document.querySelector(".stage").classList.toggle("wide", name === "work");
-}
+// ---------- navigation ----------
 
-// the tab buttons inside the panel
-document.querySelectorAll(".tabs button").forEach(function (b) {
-  b.addEventListener("click", function () {
-    showTab(b.dataset.t);
-  });
-});
-
-// the links in the navigation bar that switch tabs
 document.querySelectorAll("[data-nav-tab]").forEach(function (link) {
-  link.addEventListener("click", function (e) {
-    e.preventDefault();
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+
     const tab = link.dataset.navTab;
-    showTab(tab);
 
     if (tab === "about") {
-      window.scrollTo({ top: 0, behavior: "smooth" });   // Home: back to the first frame
-    } else {
-      document
-        .querySelector(".herodivider")
-        .scrollIntoView({ behavior: "smooth", block: "center" });
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+
+    if (tab === "work") {
+      const work = document.getElementById("work");
+
+      if (work) {
+        work.hidden = false;
+        work.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
     }
   });
 });
 
-// ---------- bg animation ----------
+// ---------- background animation ----------
+
 (function () {
   const svg = document.querySelector(".bg-effect");
+
   if (!svg) return;
 
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-  // motion related stuff
   if (typeof gsap === "undefined" || reduceMotion) {
-    svg.style.opacity = 1;
+    svg.style.opacity = "1";
     return;
   }
 
@@ -49,62 +47,81 @@ document.querySelectorAll("[data-nav-tab]").forEach(function (link) {
   const defs = svg.querySelector("defs");
   const xmlns = "http://www.w3.org/2000/svg";
 
-  paths.forEach((p, i) => {
-    const clone = p.cloneNode();
+  if (!defs) {
+    svg.style.opacity = "1";
+    return;
+  }
+
+  paths.forEach(function (path, index) {
+    const clone = path.cloneNode();
     clone.setAttribute("stroke-dasharray", "");
 
     const mask = document.createElementNS(xmlns, "mask");
-    mask.setAttribute("id", `id-${i}`);
+    mask.setAttribute("id", `path-mask-${index}`);
     mask.appendChild(clone);
     defs.appendChild(mask);
-    p.setAttribute("mask", `url(#id-${i})`);
 
-    const len = clone.getTotalLength();
+    path.setAttribute("mask", `url(#path-mask-${index})`);
 
-    gsap.set(clone, { strokeDasharray: len, strokeDashoffset: len });
+    const length = clone.getTotalLength();
+
+    gsap.set(clone, {
+      strokeDasharray: length,
+      strokeDashoffset: length,
+    });
 
     gsap.to(clone, {
       duration: 10,
-      delay: i * 0.1,
+      delay: index * 0.1,
       repeat: -1,
-      strokeDashoffset: len * 3,
+      strokeDashoffset: length * 3,
       ease: "power1.inOut",
     });
 
-    gsap.to(p, {
+    gsap.to(path, {
       duration: 10,
       repeat: -1,
-      strokeDashoffset: len * 0.4,
+      strokeDashoffset: length * 0.4,
       ease: "none",
     });
   });
 
-  svg.style.opacity = 1;
+  svg.style.opacity = "1";
 })();
 
-// Get the button:
-let mybutton = document.getElementById("myBtn");
+// ---------- back-to-top button ----------
 
-// When the user scrolls down 20px from the top of the document, show the button
-window.onscroll = function() {scrollFunction()};
+const myButton = document.getElementById("myBtn");
 
 function scrollFunction() {
-  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-    mybutton.style.display = "block";
+  if (!myButton) return;
+
+  if (
+    document.body.scrollTop > 20 ||
+    document.documentElement.scrollTop > 20
+  ) {
+    myButton.style.display = "block";
   } else {
-    mybutton.style.display = "none";
+    myButton.style.display = "none";
   }
 }
 
-// When the user clicks on the button, scroll to the top of the document
+window.addEventListener("scroll", scrollFunction, {
+  passive: true,
+});
+
 function topFunction() {
-  document.body.scrollTop = 0; // For Safari
-  document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
-} 
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+}
 
 // ---------- project popup ----------
+
 (function () {
   const modal = document.getElementById("pd-modal");
+
   if (!modal) return;
 
   const shot = modal.querySelector(".pd-modal-shot");
@@ -113,120 +130,187 @@ function topFunction() {
   const tags = modal.querySelector(".pd-tags");
   const links = modal.querySelector(".pd-links");
 
-  function openModal(card) {
-    shot.innerHTML = "";
-      if (card.dataset.image) {
-        const big = document.createElement("img");
-        big.src = card.dataset.image;
-        big.alt = card.querySelector("h3").textContent + " screenshot";
-        shot.appendChild(big);
-      } else {
-        shot.textContent = "No image yet";
-      }
+  if (!shot || !title || !text || !tags || !links) return;
 
-    title.textContent = card.querySelector("h3").textContent;
-    // longer text from data-details if you add it, otherwise the card's text
+  let lastTrigger = null;
+
+  function openModal(card) {
+    lastTrigger = card;
+
+    shot.replaceChildren();
+
+    if (card.dataset.image) {
+      const image = document.createElement("img");
+
+      image.src = card.dataset.image;
+      image.alt =
+        card.querySelector("h3")?.textContent || "Project screenshot";
+
+      image.addEventListener("error", function () {
+        shot.textContent = "Image unavailable";
+      });
+
+      shot.appendChild(image);
+    } else {
+      shot.textContent = "No image yet";
+    }
+
+    title.textContent = card.querySelector("h3")?.textContent || "";
+
     text.textContent =
-      card.dataset.details || card.querySelector("p").textContent;
-    tags.innerHTML = card.querySelector(".pd-tags")?.innerHTML || "";
-    links.innerHTML = card.querySelector(".pd-links")?.innerHTML || "";
+      card.dataset.details ||
+      card.querySelector("p")?.textContent ||
+      "";
+
+    tags.innerHTML =
+      card.querySelector(".pd-tags")?.innerHTML || "";
+
+    links.innerHTML =
+      card.querySelector(".pd-links")?.innerHTML || "";
 
     modal.showModal();
-    document.body.style.overflow = "hidden"; // lock page scroll
+    document.body.style.overflow = "hidden";
   }
 
   document.querySelectorAll(".pd-card").forEach(function (card) {
     card.setAttribute("tabindex", "0");
     card.setAttribute("role", "button");
 
-    card.addEventListener("click", function (e) {
-      if (e.target.closest("a")) return; // let real links work normally
+    card.addEventListener("click", function (event) {
+      if (event.target.closest("a")) return;
+
       openModal(card);
     });
-    card.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
+
+    card.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
         openModal(card);
       }
     });
   });
 
-  // X button
-  modal.querySelector(".pd-modal-close").addEventListener("click", function () {
-    modal.close();
+  const closeButton = modal.querySelector(".pd-modal-close");
+
+  if (closeButton) {
+    closeButton.addEventListener("click", function () {
+      modal.close();
+    });
+  }
+
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal) {
+      modal.close();
+    }
   });
 
-  // click on the dark backdrop (the <dialog> itself, not its content)
-  modal.addEventListener("click", function (e) {
-    if (e.target === modal) modal.close();
-  });
-
-  // runs for X, backdrop, and the Esc key
   modal.addEventListener("close", function () {
     document.body.style.overflow = "";
+
+    if (lastTrigger) {
+      lastTrigger.focus();
+    }
   });
 })();
 
 // ---------- featured project gallery ----------
+
 (function () {
   const trigger = document.querySelector(".pd-shot[data-gallery]");
   const modal = document.getElementById("gallery-modal");
+
   if (!trigger || !modal) return;
 
-  const pics = trigger.dataset.gallery
-    .split(",")
-    .map(function (s) { return s.trim(); })
-    .filter(Boolean);
-  const img = modal.querySelector(".gallery-img");
+  const image = modal.querySelector(".gallery-img");
   const count = modal.querySelector(".gallery-count");
-  const prev = modal.querySelector(".prev");
+  const previous = modal.querySelector(".prev");
   const next = modal.querySelector(".next");
-  let i = 0;
+  const closeButton = modal.querySelector(".pd-modal-close");
 
-  function show(n) {
-    i = (n + pics.length) % pics.length; // wraps around at both ends
-    img.src = pics[i];
-    img.alt = "Project picture " + (i + 1) + " of " + pics.length;
-    count.textContent = (i + 1) + " / " + pics.length;
+  if (!image || !count || !previous || !next || !closeButton) {
+    return;
   }
 
-  function open() {
-    show(0);
-    const single = pics.length < 2;
-    prev.hidden = single;
-    next.hidden = single;
+  const pictures = trigger.dataset.gallery
+    .split(",")
+    .map(function (picture) {
+      return picture.trim();
+    })
+    .filter(Boolean);
+
+  if (pictures.length === 0) return;
+
+  let currentIndex = 0;
+  let lastTrigger = null;
+
+  function showPicture(index) {
+    currentIndex =
+      (index + pictures.length) % pictures.length;
+
+    image.src = pictures[currentIndex];
+    image.alt =
+      `Project picture ${currentIndex + 1} of ${pictures.length}`;
+
+    count.textContent =
+      `${currentIndex + 1} / ${pictures.length}`;
+  }
+
+  function openGallery() {
+    lastTrigger = trigger;
+
+    showPicture(0);
+
+    const hasMultiplePictures = pictures.length > 1;
+
+    previous.hidden = !hasMultiplePictures;
+    next.hidden = !hasMultiplePictures;
+
     modal.showModal();
     document.body.style.overflow = "hidden";
   }
 
-  trigger.addEventListener("click", open);
-  trigger.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      open();
+  trigger.addEventListener("click", openGallery);
+
+  trigger.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openGallery();
     }
   });
 
-  prev.addEventListener("click", function () { show(i - 1); });
-  next.addEventListener("click", function () { show(i + 1); });
-
-  // arrow keys
-  modal.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowLeft") show(i - 1);
-    if (e.key === "ArrowRight") show(i + 1);
+  previous.addEventListener("click", function () {
+    showPicture(currentIndex - 1);
   });
 
-  // X button
-  modal.querySelector(".pd-modal-close").addEventListener("click", function () {
+  next.addEventListener("click", function () {
+    showPicture(currentIndex + 1);
+  });
+
+  modal.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowLeft") {
+      showPicture(currentIndex - 1);
+    }
+
+    if (event.key === "ArrowRight") {
+      showPicture(currentIndex + 1);
+    }
+  });
+
+  closeButton.addEventListener("click", function () {
     modal.close();
   });
 
-  // click outside the frame
-  modal.addEventListener("click", function (e) {
-    if (e.target === modal) modal.close();
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal) {
+      modal.close();
+    }
   });
 
   modal.addEventListener("close", function () {
     document.body.style.overflow = "";
+
+    if (lastTrigger) {
+      lastTrigger.focus();
+    }
   });
 })();
