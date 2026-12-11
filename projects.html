@@ -2,124 +2,142 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Projects | itzran</title>
-    <meta
-      name="description"
-      content="Selected web, mobile, and software projects by John Cedrick Macario (itzran)."
-    />
-    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Selected web, mobile, and software projects by John Cedrick Macario (itzran)." />
+    <meta name="theme-color" content="#0a0d0c" />
+    <link rel="preload" href="./vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/pages.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script defer src="./js/main.js"></script>
   </head>
   <body>
-    <header class="topbar">
-      <ul>
-        <li>itzran</li>
-      </ul>
-      <nav class="navbar" aria-label="Primary navigation">
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="index.html#bottomsection">About</a></li>
-          <li><a href="projects.html" aria-current="page">Projects</a></li>
-        </ul>
-      </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="./index.html">itzran</a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul class="site-nav__list">
+            <li><a class="nav-link" data-nav="home" href="./index.html">Home</a></li>
+            <li><a class="nav-link" data-nav="projects" aria-current="page" href="./projects.html">Projects</a></li>
+            <li><a class="nav-link" href="./index.html#about">About</a></li>
+            <li class="site-nav__cta"><a class="btn btn--sm" href="./index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
-    <main class="projects-detail projects-page">
-      <h1 class="section-title">Projects</h1>
-
-      <div class="projects-layout">
-        <div class="frame featured">
-          <article class="in">
-            <div class="pd-shot" tabindex="0" role="button"
-              aria-label="View more pictures"
-              data-gallery="photo/hospitalphoto/receptionist_patient.png, photo/hospitalphoto/receptionist_mainpage.png, photo/hospitalphoto/receptionist_Upatient.png, photo/hospitalphoto/receptionist_room.png, photo/hospitalphoto/r_patienttable.png, photo/hospitalphoto/doctor_mainpage.png, photo/hospitalphoto/doctor_patient.png, photo/hospitalphoto/Admin_mainpage.png, photo/hospitalphoto/admin_patient.png, photo/hospitalphoto/admin_employeelist.png, photo/hospitalphoto/admin_roominfo.png, photo/hospitalphoto/Admin_addemployee.png">
-              <img src="photo/hospitalphoto/receptionist_patient.png" alt="Hospital management system receptionist patient page" width="695" height="929" decoding="async" />
-            </div>
-            <h3>Hospital Management System</h3>
-            <p class="pd-meta">Developer · 2024-2025</p>
-            <p>
-              A system that allows the hospital to easily take on patients. Built with convenience in mind, It handles convenient encoding, easily assign doctors with specialization in mind,
-              allows the doctor to see current patients and provide updates on their status, allows the admin to see all employees within the hospital, and lastly the system handles room availabilities and pricing depending on how long the patients have stayed.
-            </p>
-            <ul class="pd-tags">
-              <li>Java</li>
-              <li>MySQL</li>
-            </ul>
-          </article>
+    <main id="main">
+      <section class="page-head">
+        <div class="container">
+          <h1>Projects</h1>
+          <p class="lead">Web, mobile, desktop and bot projects I’ve built. Open one to see how it works.</p>
         </div>
+      </section>
 
-        <article class="pd-card" data-image="photo/hospitalphoto/Brewsandstock.png">
-          <h3>Inventory System for Coffee Shops</h3>
-          <p>Manages inventory stock for small coffee shops. Made using PHP, Javascript, and NoSQL</p>
-          <ul class="pd-tags"><li>Kotlin</li><li>Firebase</li></ul>
-        </article>
-
-        <article class="pd-card" data-image="photo/hospitalphoto/trimexlandingpage.png">
-          <h3>Website Design for TrimexConnect</h3>
-          <p>A new website design for Trimexconnect.com using HTML, CSS, and Javascript.</p>
-          <ul class="pd-tags"><li>Java</li></ul>
-        </article>
-
-        <article class="pd-card" data-image="photo/hospitalphoto/ecommerceproj.png">
-          <h3>Website Design for an E-commerce site for books</h3>
-          <p>A simple e-commerce website design. Built in PHP, HTML, CSS</p>
-          <ul class="pd-tags"><li>HTML</li><li>CSS</li><li>PHP</li></ul>
-        </article>
-
-        <article class="pd-card" data-planned-image="photo/hospitalphoto/na.png">
-          <h3>Informational Mobile Application</h3>
-          <p>Exactly as the title entails. It's a mobile application filled with beginner guides for the programming language Kotlin.</p>
-          <ul class="pd-tags"><li>Kotlin</li></ul>
-        </article>
-
-        <article class="pd-card" data-image="photo/hospitalphoto/ranbot.png">
-          <h3>Ranbot</h3>
-          <p>A Discord Bot built for handling servers. Equipped with an Anti-Nuke system, 3 types of embed for announcements and designing purposes, and a music playing feature.</p>
-          <ul class="pd-tags"><li>Node</li><li>Discordjs</li></ul>
-        </article>
-
-        <article class="pd-card" data-planned-image="photo/project2.png">
-          <h3>Portfolio</h3>
-          <p>A personal portfolio design. Built in Laravel framework.</p>
-          <ul class="pd-tags"><li>Figma</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Laravel</li></ul>
-        </article>
-      </div>
+      <section class="section section--ruled projects-archive" aria-label="All projects">
+        <div class="container">
+          <div class="filter-bar">
+            <div class="chips" role="group" aria-label="Filter projects by type">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button class="chip" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button class="chip" type="button" data-filter="desktop" aria-pressed="false">Desktop</button>
+          <button class="chip" type="button" data-filter="bot" aria-pressed="false">Bots</button>
+            </div>
+            <p class="filter-bar__count" id="filter-status" role="status"></p>
+          </div>
+          <div class="grid-cards">
+          <article class="card project-card" data-category="desktop">
+              <div class="project-card__media"><img src="./photo/hospitalphoto/receptionist_patient.png" alt="" loading="lazy" decoding="async" /></div>
+              <div class="project-card__body">
+                <p class="project-card__meta">Desktop</p>
+                <h3 class="project-card__title"><a class="project-card__link" href="./projects/hospital-management-system.html">Hospital Management System</a></h3>
+                <p class="project-card__summary">A system that lets a hospital admit patients quickly, assign doctors by specialization, track patient status, and price rooms by length of stay.</p>
+                <ul class="tags"><li class="tag">Java</li><li class="tag">MySQL</li></ul>
+              </div>
+            </article>
+          <article class="card project-card" data-category="web">
+              <div class="project-card__media"><img src="./photo/hospitalphoto/Brewsandstock.png" alt="" loading="lazy" decoding="async" /></div>
+              <div class="project-card__body">
+                <p class="project-card__meta">Web</p>
+                <h3 class="project-card__title"><a class="project-card__link" href="./projects/inventory-system-coffee-shops.html">Inventory System for Coffee Shops</a></h3>
+                <p class="project-card__summary">Manages inventory stock for small coffee shops.</p>
+                <ul class="tags"><li class="tag">PHP</li><li class="tag">JavaScript</li><li class="tag">NoSQL</li></ul>
+              </div>
+            </article>
+          <article class="card project-card" data-category="web">
+              <div class="project-card__media"><img src="./photo/hospitalphoto/trimexlandingpage.png" alt="" loading="lazy" decoding="async" /></div>
+              <div class="project-card__body">
+                <p class="project-card__meta">Web</p>
+                <h3 class="project-card__title"><a class="project-card__link" href="./projects/trimexconnect-website.html">Website Design for TrimexConnect</a></h3>
+                <p class="project-card__summary">A new website design for Trimexconnect.com.</p>
+                <ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li></ul>
+              </div>
+            </article>
+          <article class="card project-card" data-category="web">
+              <div class="project-card__media"><img src="./photo/hospitalphoto/ecommerceproj.png" alt="" loading="lazy" decoding="async" /></div>
+              <div class="project-card__body">
+                <p class="project-card__meta">Web</p>
+                <h3 class="project-card__title"><a class="project-card__link" href="./projects/bookstore-ecommerce.html">E-commerce Website for Books</a></h3>
+                <p class="project-card__summary">A simple e-commerce website design for selling books.</p>
+                <ul class="tags"><li class="tag">PHP</li><li class="tag">HTML</li><li class="tag">CSS</li></ul>
+              </div>
+            </article>
+          <article class="card project-card" data-category="mobile">
+              <div class="project-card__media" aria-hidden="true"></div>
+              <div class="project-card__body">
+                <p class="project-card__meta">Mobile</p>
+                <h3 class="project-card__title"><a class="project-card__link" href="./projects/kotlin-beginner-guide-app.html">Kotlin Beginner Guide App</a></h3>
+                <p class="project-card__summary">An informational mobile app filled with beginner guides for the Kotlin programming language.</p>
+                <ul class="tags"><li class="tag">Kotlin</li></ul>
+              </div>
+            </article>
+          <article class="card project-card" data-category="bot">
+              <div class="project-card__media"><img src="./photo/hospitalphoto/ranbot.png" alt="" loading="lazy" decoding="async" /></div>
+              <div class="project-card__body">
+                <p class="project-card__meta">Bots</p>
+                <h3 class="project-card__title"><a class="project-card__link" href="./projects/ranbot.html">Ranbot</a></h3>
+                <p class="project-card__summary">A Discord bot for managing servers, with an anti-nuke system, three embed types, and music playback.</p>
+                <ul class="tags"><li class="tag">Node.js</li><li class="tag">Discord.js</li></ul>
+              </div>
+            </article>
+          <article class="card project-card" data-category="web">
+              <div class="project-card__media" aria-hidden="true"></div>
+              <div class="project-card__body">
+                <p class="project-card__meta">Web</p>
+                <h3 class="project-card__title"><a class="project-card__link" href="./projects/portfolio.html">Portfolio</a></h3>
+                <p class="project-card__summary">A personal portfolio design.</p>
+                <ul class="tags"><li class="tag">Figma</li><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">Laravel</li></ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <dialog id="pd-modal" class="pd-modal" aria-labelledby="pd-modal-title">
-      <div class="frame">
-        <button class="pd-modal-close" type="button" aria-label="Close">×</button>
-        <div class="in pd-modal-body">
-          <div class="pd-modal-shot"></div>
-          <h3 id="pd-modal-title"></h3>
-          <p class="pd-modal-text"></p>
-          <ul class="pd-tags"></ul>
-          <div class="pd-links"></div>
-        </div>
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>© 2026 John Cedrick Macario (itzran)</p>
+        <ul class="site-footer__links">
+          <li><a href="./projects.html">Projects</a></li>
+          <li><a href="https://github.com/Poopoo24yt" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="mailto:johncedrickmacario0@gmail.com">Email</a></li>
+        </ul>
       </div>
-    </dialog>
+    </footer>
 
-    <dialog id="gallery-modal" class="pd-modal gallery-modal" aria-label="Project pictures">
-      <div class="frame">
-        <button class="pd-modal-close" type="button" aria-label="Close">×</button>
-        <div class="in gallery-body">
-          <div class="gallery-stage">
-            <button class="gallery-nav prev" type="button" aria-label="Previous picture">&lt;</button>
-            <img class="gallery-img" alt="" />
-            <button class="gallery-nav next" type="button" aria-label="Next picture">&gt;</button>
-          </div>
-          <p class="gallery-count"></p>
-        </div>
-      </div>
-    </dialog>
-
-    <button id="myBtn" type="button" title="Go to top" aria-label="Go to top">△</button>
-
-    <footer>© Jeecee</footer>
-
-    <script defer src="script.js"></script>
+    <button class="to-top" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
+    </button>
+    <script defer src="./js/filter.js"></script>
   </body>
 </html>
