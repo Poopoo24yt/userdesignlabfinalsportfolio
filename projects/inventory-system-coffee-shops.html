@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Inventory System for Coffee Shops | itzran</title>
-    <meta name="description" content="Manages inventory stock for small coffee shops." />
+    <meta name="description" content="Brew &amp; Stock is an inventory system for small coffee shops. Staff can add, edit, search and remove products, and a dashboard flags items that are running low." />
     <meta name="theme-color" content="#0a0d0c" />
     <link rel="preload" href="../vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../css/tokens.css" />
@@ -47,12 +47,12 @@
             <div class="cs-head__grid">
               <div>
                 <h1>Inventory System for Coffee Shops</h1>
-                <p class="lead">Manages inventory stock for small coffee shops.</p>
-                
+                <p class="lead">Brew &amp; Stock is an inventory system for small coffee shops. Staff can add, edit, search and remove products, and a dashboard flags items that are running low.</p>
+                <div class="btn-row"><a class="btn" href="https://github.com/Poopoo24yt/Brew-Stock-WEBDEV2-FinalProj-Inventory-System" target="_blank" rel="noopener noreferrer">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
               </div>
               <dl class="cs-meta panel">
-                
-                
+                <div><dt>Role</dt><dd>Lead Developer</dd></div>
+                <div><dt>Timeline</dt><dd>2026</dd></div>
                 <div><dt>Type</dt><dd>Web</dd></div>
                 <div><dt>Stack</dt><dd><ul class="tags"><li class="tag">PHP</li><li class="tag">JavaScript</li><li class="tag">NoSQL</li></ul></dd></div>
               </dl>
@@ -61,29 +61,30 @@
         </header>
 
         <div class="container cs-hero-wrap">
-        <figure class="cs-hero">
-          <img src="../photo/hospitalphoto/Brewsandstock.png" alt="Inventory System for Coffee Shops preview" decoding="async" />
-        </figure>
+        <button class="cs-hero cs-hero--button" type="button" data-gallery="../photo/brewstock/dashboard.png, ../photo/brewstock/inventory.png, ../photo/brewstock/add-product.png, ../photo/brewstock/edit-product.png, ../photo/brewstock/confirm-delete.png, ../photo/brewstock/login.png" data-title="Inventory System for Coffee Shops" aria-label="Open 6 screenshots of Inventory System for Coffee Shops">
+          <img src="../photo/brewstock/dashboard.png" alt="Inventory System for Coffee Shops preview" decoding="async" />
+          <span class="cs-hero__badge">View 6 screenshots</span>
+        </button>
       </div>
 
       <section class="cs-section" id="problem" aria-labelledby="problem-title">
         <div class="container cs-section__inner">
           <h2 id="problem-title">The problem</h2>
-          <div class="cs-section__body"><div class="prose"><p>Small coffee shops need a simple way to keep track of the stock they have on hand.</p></div></div>
+          <div class="cs-section__body"><div class="prose"><p>Small coffee shops need a simple way to keep track of the stock they have on hand. Built as the final project for Web Development 2.</p></div></div>
         </div>
       </section>
 
       <section class="cs-section" id="approach" aria-labelledby="approach-title">
         <div class="container cs-section__inner">
           <h2 id="approach-title">The approach</h2>
-          <div class="cs-section__body"><div class="prose"><p>Built with PHP and JavaScript on top of a NoSQL data store.</p></div></div>
+          <div class="cs-section__body"><div class="prose"><p>Built with PHP and JavaScript on top of a NoSQL data store. Staff sign in, then work from two screens: a dashboard for the overview and an inventory table for day-to-day changes.</p></div></div>
         </div>
       </section>
 
       <section class="cs-section" id="features" aria-labelledby="features-title">
         <div class="container cs-section__inner">
           <h2 id="features-title">Key features</h2>
-          <div class="cs-section__body"><ul class="feature-list"><li><h3>Stock management</h3><p>Keeps track of inventory stock for a small coffee shop.</p></li></ul></div>
+          <div class="cs-section__body"><ul class="feature-list"><li><h3>Sign in and sign up</h3><p>Each user has an account, and the app shows a clear message when a username isn't found.</p></li><li><h3>Dashboard overview</h3><p>Shows total products, total stock units and low-stock alerts for items below 10 units, plus recently added products.</p></li><li><h3>Charts</h3><p>An inventory overview bar chart and a stock-by-category chart.</p></li><li><h3>Search</h3><p>Find a product in the inventory table by name or category.</p></li><li><h3>Add, edit and delete products</h3><p>Each product has a name, category, quantity and price. Deleting asks for confirmation first.</p></li></ul></div>
         </div>
       </section>
 
@@ -94,15 +95,30 @@
               <span class="pager__label">Previous project</span>
               <span class="pager__title">Hospital Management System</span>
             </a>
-            <a class="card pager__link pager__link--next" href="../projects/trimexconnect-website.html" rel="next">
+            <a class="card pager__link pager__link--next" href="../projects/trimex-colleges-website.html" rel="next">
               <span class="pager__label">Next project</span>
-              <span class="pager__title">Website Design for TrimexConnect</span>
+              <span class="pager__title">Website Design for Trimex Colleges</span>
             </a>
           </div>
         </nav>
       </article>
     </main>
 
+    <dialog class="dialog gallery" id="gallery-dialog" aria-label="Inventory System for Coffee Shops screenshots">
+      <button class="icon-btn gallery__close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="gallery__stage">
+        <button class="icon-btn gallery__nav gallery__nav--prev" type="button" data-prev aria-label="Previous screenshot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+        </button>
+        <img class="gallery__img" alt="" />
+        <button class="icon-btn gallery__nav gallery__nav--next" type="button" data-next aria-label="Next screenshot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <p class="gallery__count" aria-live="polite"></p>
+    </dialog>
     <footer class="site-footer">
       <div class="container site-footer__inner">
         <p>© 2026 John Cedrick Macario (itzran)</p>
@@ -117,6 +133,6 @@
     <button class="to-top" type="button" aria-label="Back to top">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
     </button>
-    
+    <script defer src="../js/gallery.js"></script>
   </body>
 </html>

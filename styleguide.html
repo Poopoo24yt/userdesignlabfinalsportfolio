@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Style guide | itzran</title>
+    <meta name="description" content="Design system reference for the itzran portfolio." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0a0d0c" />
+    <link rel="preload" href="./vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/pages.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script defer src="./js/main.js"></script>
+    <style>
+      /* style guide only — not part of the site */
+      .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); }
+      .sg-swatch { border: 1px solid var(--hairline); border-radius: var(--radius-sm); overflow: hidden; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); }
+      .sg-swatch i { display: block; height: 48px; border-bottom: 1px solid var(--hairline); }
+      .sg-swatch span { display: block; padding: var(--space-2) var(--space-3); }
+      .sg-stack > * + * { margin-top: var(--space-4); }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="./index.html">itzran</a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul class="site-nav__list">
+            <li><a class="nav-link" data-nav="home" href="./index.html">Home</a></li>
+            <li><a class="nav-link" data-nav="projects" href="./projects.html">Projects</a></li>
+            <li><a class="nav-link" href="./index.html#about">About</a></li>
+            <li class="site-nav__cta"><a class="btn btn--sm" href="./index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section">
+        <div class="container sg-stack">
+          <h1>Style guide</h1>
+          <p class="lead">Every color, size and component on the site is defined once in <code>css/tokens.css</code> and <code>css/components.css</code>. This page is a visual check of all of them.</p>
+        </div>
+      </section>
+
+      <section class="section section--ruled">
+        <div class="container sg-stack">
+          <div class="section__head"><h2>Typography</h2></div>
+          <h1>Heading one, built to hold a name</h1>
+          <h2>Heading two for section titles</h2>
+          <h3>Heading three for cards and subsections</h3>
+          <h4>Heading four for small groups</h4>
+          <p class="lead">Lead text introduces a section in a slightly larger, quieter size.</p>
+          <p>Body text is Plus Jakarta Sans at 1rem with a 1.6 line height, kept under about 70 characters per line so it stays comfortable to read. <a href="#">Links use the accent color</a> and keep a visible underline.</p>
+          <p><code>JetBrains Mono</code> is reserved for tags, dates and technical details.</p>
+        </div>
+      </section>
+
+      <section class="section section--ruled">
+        <div class="container sg-stack">
+          <div class="section__head"><h2>Color</h2></div>
+          <div class="sg-swatches">
+            <div class="sg-swatch"><i style="background:var(--bg)"></i><span>--bg</span></div>
+            <div class="sg-swatch"><i style="background:var(--surface-1)"></i><span>--surface-1</span></div>
+            <div class="sg-swatch"><i style="background:var(--surface-2)"></i><span>--surface-2</span></div>
+            <div class="sg-swatch"><i style="background:var(--surface-3)"></i><span>--surface-3</span></div>
+            <div class="sg-swatch"><i style="background:var(--text)"></i><span>--text</span></div>
+            <div class="sg-swatch"><i style="background:var(--text-muted)"></i><span>--text-muted</span></div>
+            <div class="sg-swatch"><i style="background:var(--text-subtle)"></i><span>--text-subtle</span></div>
+            <div class="sg-swatch"><i style="background:var(--accent)"></i><span>--accent</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--ruled">
+        <div class="container sg-stack">
+          <div class="section__head"><h2>Buttons and tags</h2></div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#">View projects</a>
+            <a class="btn" href="#">Contact</a>
+            <a class="btn btn--ghost" href="#">GitHub</a>
+            <a class="btn btn--sm" href="#">Small</a>
+          </div>
+          <ul class="tags">
+            <li class="tag">Java</li><li class="tag">MySQL</li><li class="tag">PHP</li><li class="tag">Kotlin</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section--ruled">
+        <div class="container">
+          <div class="section__head">
+            <div>
+              <h2>Project cards</h2>
+              <p>The same card is used on the home page and the projects archive.</p>
+            </div>
+            <a class="btn" href="#">View all projects</a>
+          </div>
+          <div class="grid-cards">
+            <article class="card project-card">
+              <div class="project-card__media"><img src="photo/hospitalphoto/receptionist_patient.png" alt="" width="695" height="929" loading="lazy" /></div>
+              <div class="project-card__body">
+                <p class="project-card__meta">2024–2025</p>
+                <h3 class="project-card__title"><a class="project-card__link" href="#">Hospital Management System</a></h3>
+                <p class="project-card__summary">Helps a hospital admit patients, assign doctors by specialization, track patient status, and price rooms by length of stay.</p>
+                <ul class="tags"><li class="tag">Java</li><li class="tag">MySQL</li></ul>
+              </div>
+            </article>
+            <article class="card project-card">
+              <div class="project-card__media"></div>
+              <div class="project-card__body">
+                <p class="project-card__meta">2025</p>
+                <h3 class="project-card__title"><a class="project-card__link" href="#">Ranbot</a></h3>
+                <p class="project-card__summary">A Discord bot for server management with an anti-nuke system, three embed types for announcements, and music playback.</p>
+                <ul class="tags"><li class="tag">Node</li><li class="tag">Discord.js</li></ul>
+              </div>
+            </article>
+            <article class="card project-card">
+              <div class="project-card__media"></div>
+              <div class="project-card__body">
+                <p class="project-card__meta">2025</p>
+                <h3 class="project-card__title"><a class="project-card__link" href="#">Bookstore E-commerce</a></h3>
+                <p class="project-card__summary">A simple e-commerce storefront for books.</p>
+                <ul class="tags"><li class="tag">PHP</li><li class="tag">HTML</li><li class="tag">CSS</li></ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--ruled">
+        <div class="container">
+          <div class="panel">
+            <h3>Panel</h3>
+            <p class="lead">Static container for grouped content such as About and Contact.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>© 2026 John Cedrick Macario (itzran)</p>
+        <ul class="site-footer__links">
+          <li><a href="./projects.html">Projects</a></li>
+          <li><a href="https://github.com/Poopoo24yt" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="mailto:johncedrickmacario0@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
+    </button>
+  </body>
+</html>

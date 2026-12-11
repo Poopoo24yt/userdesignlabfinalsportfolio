@@ -38,13 +38,13 @@
 
 .btn--primary {
   background: var(--accent);
-  border-color: transparent;
+  border-color: var(--accent);
   color: var(--accent-ink);
 }
 
 .btn--primary:hover {
   background: var(--accent-hover);
-  border-color: transparent;
+  border-color: var(--accent);
   color: var(--accent-ink);
 }
 
@@ -213,7 +213,7 @@
   background: rgba(10, 13, 12, 0.72);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--accent);
 }
 
 .site-header__inner {

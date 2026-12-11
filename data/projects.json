@@ -4,9 +4,12 @@
     "title": "Hospital Management System",
     "summary": "A system that lets a hospital admit patients quickly, assign doctors by specialization, track patient status, and price rooms by length of stay.",
     "category": "desktop",
-    "role": "Developer",
-    "timeline": "2024–2025",
-    "tags": ["Java", "MySQL"],
+    "role": "Lead Developer",
+    "timeline": "2025",
+    "tags": [
+      "Java",
+      "MySQL"
+    ],
     "featured": true,
     "image": "photo/hospitalphoto/receptionist_patient.png",
     "gallery": [
@@ -23,51 +26,109 @@
       "photo/hospitalphoto/admin_roominfo.png",
       "photo/hospitalphoto/Admin_addemployee.png"
     ],
-    "links": { "demo": "", "github": "" },
+    "links": {
+      "demo": "",
+      "github": "https://github.com/Poopoo24yt/hospital-management-system"
+    },
     "problem": "Taking in a patient touches several people. The front desk encodes the record, a doctor needs to know who they are treating, an admin needs to see who works at the hospital, and rooms have to be tracked and billed. The goal was one system that makes each of those jobs convenient.",
     "approach": "The system is split by role. Receptionists, doctors and admins each get their own main page and only see the tools they need. It is written in Java and stores everything in MySQL.",
     "features": [
-      { "title": "Convenient patient encoding", "text": "Receptionists can add and update patient records quickly." },
-      { "title": "Doctor assignment by specialization", "text": "Patients are matched with a doctor who has the right specialization." },
-      { "title": "Patient status updates", "text": "Doctors see their current patients and post updates on each patient's status." },
-      { "title": "Employee overview", "text": "Admins can see every employee in the hospital and add new ones." },
-      { "title": "Room availability and pricing", "text": "The system tracks which rooms are free and prices a stay by how long the patient has been there." }
+      {
+        "title": "Convenient patient encoding",
+        "text": "Receptionists can add and update patient records quickly."
+      },
+      {
+        "title": "Doctor assignment by specialization",
+        "text": "Patients are matched with a doctor who has the right specialization."
+      },
+      {
+        "title": "Patient status updates",
+        "text": "Doctors see their current patients and post updates on each patient's status."
+      },
+      {
+        "title": "Employee overview",
+        "text": "Admins can see every employee in the hospital and add new ones."
+      },
+      {
+        "title": "Room availability and pricing",
+        "text": "The system tracks which rooms are free and prices a stay by how long the patient has been there."
+      }
     ],
     "lessons": ""
   },
   {
     "slug": "inventory-system-coffee-shops",
     "title": "Inventory System for Coffee Shops",
-    "summary": "Manages inventory stock for small coffee shops.",
+    "summary": "Brew & Stock is an inventory system for small coffee shops. Staff can add, edit, search and remove products, and a dashboard flags items that are running low.",
     "category": "web",
-    "role": "",
-    "timeline": "",
-    "tags": ["PHP", "JavaScript", "NoSQL"],
+    "role": "Lead Developer",
+    "timeline": "2026",
+    "tags": [
+      "PHP",
+      "JavaScript",
+      "NoSQL"
+    ],
     "featured": false,
-    "image": "photo/hospitalphoto/Brewsandstock.png",
-    "gallery": [],
-    "links": { "demo": "", "github": "" },
-    "problem": "Small coffee shops need a simple way to keep track of the stock they have on hand.",
-    "approach": "Built with PHP and JavaScript on top of a NoSQL data store.",
+    "image": "photo/brewstock/dashboard.png",
+    "gallery": [
+      "photo/brewstock/dashboard.png",
+      "photo/brewstock/inventory.png",
+      "photo/brewstock/add-product.png",
+      "photo/brewstock/edit-product.png",
+      "photo/brewstock/confirm-delete.png",
+      "photo/brewstock/login.png"
+    ],
+    "links": {
+      "demo": "",
+      "github": "https://github.com/Poopoo24yt/Brew-Stock-WEBDEV2-FinalProj-Inventory-System"
+    },
+    "problem": "Small coffee shops need a simple way to keep track of the stock they have on hand. Built as the final project for Web Development 2.",
+    "approach": "Built with PHP and JavaScript on top of a NoSQL data store. Staff sign in, then work from two screens: a dashboard for the overview and an inventory table for day-to-day changes.",
     "features": [
-      { "title": "Stock management", "text": "Keeps track of inventory stock for a small coffee shop." }
+      {
+        "title": "Sign in and sign up",
+        "text": "Each user has an account, and the app shows a clear message when a username isn't found."
+      },
+      {
+        "title": "Dashboard overview",
+        "text": "Shows total products, total stock units and low-stock alerts for items below 10 units, plus recently added products."
+      },
+      {
+        "title": "Charts",
+        "text": "An inventory overview bar chart and a stock-by-category chart."
+      },
+      {
+        "title": "Search",
+        "text": "Find a product in the inventory table by name or category."
+      },
+      {
+        "title": "Add, edit and delete products",
+        "text": "Each product has a name, category, quantity and price. Deleting asks for confirmation first."
+      }
     ],
     "lessons": ""
   },
   {
-    "slug": "trimexconnect-website",
-    "title": "Website Design for TrimexConnect",
-    "summary": "A new website design for Trimexconnect.com.",
+    "slug": "trimex-colleges-website",
+    "title": "Website Design for Trimex Colleges",
+    "summary": "A static website design for Trimex Colleges, made for a User Design lab.",
     "category": "web",
-    "role": "",
-    "timeline": "",
-    "tags": ["HTML", "CSS", "JavaScript"],
+    "role": "Website Designer and Developer",
+    "timeline": "2026",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "featured": false,
     "image": "photo/hospitalphoto/trimexlandingpage.png",
     "gallery": [],
-    "links": { "demo": "", "github": "" },
+    "links": {
+      "demo": "",
+      "github": "https://github.com/Poopoo24yt/Trimexcollegesstatic"
+    },
     "problem": "",
-    "approach": "A redesign of the Trimexconnect.com website, built with HTML, CSS and JavaScript.",
+    "approach": "A static website for Trimex Colleges, designed and built with HTML, CSS and JavaScript in compliance with the USERDSGN lab.",
     "features": [],
     "lessons": ""
   },
@@ -76,13 +137,20 @@
     "title": "E-commerce Website for Books",
     "summary": "A simple e-commerce website design for selling books.",
     "category": "web",
-    "role": "",
-    "timeline": "",
-    "tags": ["PHP", "HTML", "CSS"],
+    "role": "Creator",
+    "timeline": "2026",
+    "tags": [
+      "PHP",
+      "HTML",
+      "CSS"
+    ],
     "featured": true,
     "image": "photo/hospitalphoto/ecommerceproj.png",
     "gallery": [],
-    "links": { "demo": "", "github": "" },
+    "links": {
+      "demo": "",
+      "github": "https://github.com/Poopoo24yt/demo"
+    },
     "problem": "",
     "approach": "A book store storefront built with PHP, HTML and CSS.",
     "features": [],
@@ -95,11 +163,16 @@
     "category": "mobile",
     "role": "",
     "timeline": "",
-    "tags": ["Kotlin"],
+    "tags": [
+      "Kotlin"
+    ],
     "featured": false,
     "image": "",
     "gallery": [],
-    "links": { "demo": "", "github": "" },
+    "links": {
+      "demo": "",
+      "github": ""
+    },
     "problem": "",
     "approach": "A Kotlin mobile app that collects beginner guides for learning Kotlin in one place.",
     "features": [],
@@ -107,22 +180,37 @@
   },
   {
     "slug": "ranbot",
-    "title": "Ranbot",
+    "title": "RanBot",
     "summary": "A Discord bot for managing servers, with an anti-nuke system, three embed types, and music playback.",
     "category": "bot",
     "role": "",
     "timeline": "",
-    "tags": ["Node.js", "Discord.js"],
+    "tags": [
+      "Node.js",
+      "Discord.js"
+    ],
     "featured": true,
     "image": "photo/hospitalphoto/ranbot.png",
     "gallery": [],
-    "links": { "demo": "", "github": "" },
+    "links": {
+      "demo": "",
+      "github": ""
+    },
     "problem": "",
     "approach": "A Discord bot written in Node.js with Discord.js.",
     "features": [
-      { "title": "Anti-nuke system", "text": "Protects a server from mass destructive actions." },
-      { "title": "Three embed types", "text": "Embeds for announcements and for designing server messages." },
-      { "title": "Music player", "text": "Plays music in a server's voice channel." }
+      {
+        "title": "Anti-nuke system",
+        "text": "Protects a server from mass destructive actions."
+      },
+      {
+        "title": "Three embed types",
+        "text": "Embeds for announcements and for designing server messages."
+      },
+      {
+        "title": "Music player",
+        "text": "Plays music in a server's voice channel."
+      }
     ],
     "lessons": ""
   },
@@ -133,11 +221,20 @@
     "category": "web",
     "role": "",
     "timeline": "",
-    "tags": ["Figma", "HTML", "CSS", "JavaScript", "Laravel"],
+    "tags": [
+      "Figma",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Laravel"
+    ],
     "featured": false,
     "image": "",
     "gallery": [],
-    "links": { "demo": "", "github": "" },
+    "links": {
+      "demo": "",
+      "github": ""
+    },
     "problem": "",
     "approach": "Designed in Figma and built with the Laravel framework.",
     "features": [],
