@@ -128,7 +128,7 @@
 
 .card:hover {
   background: var(--surface-2);
-  border-color: var(--hairline-strong);
+  border-color: var(--accent);   /* was var(--hairline-strong) */
 }
 
 /* ---- Project card ------------------------------------------------------ */
