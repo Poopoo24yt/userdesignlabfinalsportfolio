@@ -35,3 +35,4 @@ hidden. Set `"featured": true` to show it on the home page.
 
 `style.css` and `script.js` in the root are no longer used by any page. Keep
 them until you've checked the new site, then delete them.
+
